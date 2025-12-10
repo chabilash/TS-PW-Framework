@@ -1,21 +1,20 @@
 import { expect, Locator, Page } from "@playwright/test";
+import ProductPOM from "./productPom";
 
 
 export default class HomePOM {
 
-    private headingText : Locator
-    private page : Page
+    private productLink: Locator;
+    private page: Page;
 
-    constructor(page : Page) {
-        this.page = page
-        this.headingText = page.locator("//h1[text()='Your Heading Here']")
+    constructor(page: Page){
+        this.page = page;
+        this.productLink = this.page.locator("//div[contains(@class,'product-name')]/a[contains(@href,'nike-react-infinity-run')]");
     }
-
-    public async assertHeadingText(headingtext : string){
-        await expect(this.headingText).toHaveText(headingtext);
-        console.log("Heading Text Assertion Successful!!!")
+    
+    public async clickProductLink() : Promise<ProductPOM>{
+        await this.productLink.click();
+        return new ProductPOM(this.page)
     }
-
-
 
 }

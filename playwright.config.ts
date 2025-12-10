@@ -17,7 +17,7 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: false,
   globalTimeout: 360000,
-  timeout: 200*1000,  //testcase
+  timeout: 20*1000,  //testcase
   globalSetup: require.resolve('./globalsetup.ts'),
   globalTeardown: require.resolve('./globalteardown.ts'),
   
@@ -37,6 +37,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     
     headless: false, 
+    navigationTimeout : 5000,
     // trace: 'on-first-retry',
     // navigationTimeout: 40000,
     // actionTimeout: 30000,
