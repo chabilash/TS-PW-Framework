@@ -27,23 +27,23 @@ export default class ProductPOM {
     }
 
     public async selectSize(size: string) : Promise<ProductPOM>{
+        await this.page.waitForLoadState("load")
         let sizeLocator : Locator = this.createSizeLocator(size)
         await sizeLocator.click()
-        this.page.waitForTimeout(3000)
-        await expect(sizeLocator.locator("//parent::li")).toHaveClass('selected')
+        await sizeLocator.locator("//parent::li[@class='selected']").waitFor({state : 'visible'})
         return this
     }
 
     private createColorLocator(color : string) : Locator {
-        let colorTypeLocator : Locator = this.page.locator(this.sizeType.replace("$$",color))
+        let colorTypeLocator : Locator = this.page.locator(this.colorType.replace("$$",color))
         return colorTypeLocator
     }
 
     public async selectColor(color: string) : Promise<ProductPOM>{
+        await this.page.waitForLoadState("load")
         let colorLocator : Locator = this.createColorLocator(color)
         await colorLocator.click()
-        this.page.waitForTimeout(3000)
-        await expect(colorLocator.locator("//parent::li")).toHaveClass('selected')
+        await colorLocator.locator("//parent::li[@class='selected']").waitFor({state : 'visible'})
         return this
     }
 

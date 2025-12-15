@@ -3,6 +3,7 @@ import LoginPom from '../pom/loginPom'
 import HomePOM from '../pom/homePom'
 import ProductPOM from '../pom/productPom'
 import CartPOM from '../pom/cartPom'
+import CheckoutPOM from '../pom/checkoutPom'
 
 test.skip('Login Test', async ({page}) => {
 
@@ -51,7 +52,14 @@ test.only('E2E Flow', async ({page}) => {
     homePOM = await loginPOM.enterCredentials('abilashchintalacheruvula@gmail.com','Note@8008')
     let productPOM : ProductPOM =  await homePOM.clickProductLink()
     let cartPOM : CartPOM = await productPOM.fillProductDetails("L" , "Green" , "3")
-    // await cartPOM
+    let products: string[][] = await cartPOM.getProducts()
+    products.forEach((product) => {
+      console.log("Product data is : ", product)
+    })
+    let checkoutPOM : CheckoutPOM = await cartPOM.clickCheckoutButton()
+    await (await (await (await (await checkoutPOM.fillAddressDetails("Abilash Ch", "123456789", "321 New Port Richey", "Tampa", "34567", "United States", "Florida")).selectShippingMethod("standard")).clickContinueToPayment()).selectDeliveryMethod("cash")).clickPlaceOrderButton();
+
+    // await page.pause();
 
 })
 

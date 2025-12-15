@@ -17,7 +17,7 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: false,
   globalTimeout: 360000,
-  timeout: 20*1000,  //testcase
+  timeout: 30*1000,  //testcase
   globalSetup: require.resolve('./globalsetup.ts'),
   globalTeardown: require.resolve('./globalteardown.ts'),
   
